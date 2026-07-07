@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Anuncio Gigante</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: sans-serif; }
+        
+        /* Controles ocultos por defecto */
+        #controls { position: absolute; top: 10px; left: 10px; z-index: 10; background: rgba(255,255,255,0.9); padding: 15px; border-radius: 8px; display: flex; flex-direction: column; gap: 10px; }
+        
+        /* El texto animado */
+        #display-text { 
+            position: absolute; white-space: nowrap; top: 50%; transform: translateY(-50%);
+            font-weight: bold; will-change: transform;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100vw); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="controls">
+        <input type="text" id="msgInput" placeholder="Escribe tu mensaje...">
+        <input type="color" id="colorInput" value="#ffff00">
+        <select id="fontInput">
+            <option value="Arial">Arial</option>
+            <option value="Courier New">Courier</option>
+            <option value="Impact">Impact</option>
+        </select>
+        <input type="range" id="speedInput" min="2" max="20" value="10">
+        <button onclick="updateDisplay()">¡Mostrar!</button>
+    </div>
+
+    <div id="display-text">Mi Mensaje</div>
+
+    <script>
+        function updateDisplay() {
+            const el = document.getElementById('display-text');
+            el.innerText = document.getElementById('msgInput').value || "Escribe algo...";
+            el.style.color = document.getElementById('colorInput').value;
+            el.style.fontFamily = document.getElementById('fontInput').value;
+            el.style.fontSize = "20vh"; // Tamaño gigante
+            
+            // Ajuste de velocidad: segundos = 22 - valor del slider
+            const speed = 22 - document.getElementById('speedInput').value;
+            el.style.animation = `marquee ${speed}s linear infinite`;
+            
+            // Ocultar controles al activar
+            document.getElementById('controls').style.display = 'none';
+        }
+
+        // Permitir volver a los controles tocando la pantalla
+        document.body.addEventListener('click', () => {
+            document.getElementById('controls').style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
