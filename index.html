@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Anuncio</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: Impact, sans-serif; }
+        
+        #controls { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            background: #000; display: flex; flex-direction: column; 
+            justify-content: center; padding: 20px; gap: 20px; z-index: 999; box-sizing: border-box;
+        }
+        
+        #display-text { 
+            position: absolute; 
+            white-space: nowrap; 
+            top: 50%; 
+            /* Forzamos que el texto esté alineado al borde izquierdo inicial */
+            left: -100%; 
+            transform: translateY(-50%);
+            font-weight: bold; 
+            display: none; 
+            color: #fff;
+            /* La animación mueve desde el borde izquierdo hacia la derecha */
+            animation: moverDerecha 10s linear infinite;
+        }
+
+        @keyframes moverDerecha {
+            0% { left: -100%; }    /* Empieza totalmente a la izquierda */
+            100% { left: 100%; }   /* Termina totalmente a la derecha */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="controls">
+        <input type="text" id="msgInput" placeholder="ESCRIBE TU MENSAJE..." style="padding: 20px; font-size: 20px; text-align: center;">
+        <input type="color" id="colorInput" value="#ffffff" style="width: 100%; height: 60px;">
+        <button id="btnMostrar" style="padding: 20px; background: #fff; border: none; font-size: 20px; font-weight: bold;">MOSTRAR</button>
+    </div>
+
+    <div id="display-text"></div>
+
+    <script>
+        const btn = document.getElementById('btnMostrar');
+        const controls = document.getElementById('controls');
+        const display = document.getElementById('display-text');
+
+        btn.addEventListener('click', function() {
+            const mensaje = document.getElementById('msgInput').value || "HOLA";
+            
+            display.innerText = mensaje;
+            display.style.color = document.getElementById('colorInput').value;
+            display.style.fontSize = mensaje.length > 15 ? "20vh" : "40vh";
+            
+            display.style.display = "block";
+            controls.style.display = 'none';
+            
+            document.documentElement.requestFullscreen().catch(() => {});
+        });
+
+        document.body.addEventListener('click', function(e) {
+            if (e.target.id !== 'btnMostrar') {
+                if (document.fullscreenElement) document.exitFullscreen();
+                controls.style.display = 'flex';
+                display.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
